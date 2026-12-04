@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources and Bibliography | Joe Henderson: Unofficial Tribute</title>
+<meta name="description" content="Annotated bibliography and resources on jazz tenor saxophonist Joe Henderson, maintained as a public Zotero group library.">
+<meta name="author" content="Michael McArthur">
+<link rel="canonical" href="https://joehenderson.michaelmcarthur.ca/resources.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joe Henderson: Resources and Bibliography">
+<meta property="og:url" content="https://joehenderson.michaelmcarthur.ca/resources.html">
+
+<meta name="DC.title" content="Joe Henderson: Resources and Bibliography">
+<meta name="DC.creator" content="McArthur, Michael">
+<meta name="DC.subject" content="Joe Henderson; bibliography; jazz; tenor saxophone">
+<meta name="DC.language" content="en">
+<meta name="DC.identifier" content="https://joehenderson.michaelmcarthur.ca/resources.html">
+<meta name="DC.date" content="2026-12-04">
+</head>
+<body>
+  <p><a href="/">← Home</a></p>
+  <h1>Resources and Bibliography</h1>
+
+  <div id="bib">Loading bibliography…</div>
+  <p><a href="https://www.zotero.org/groups/6789162/">View the full library on Zotero</a></p>
+
+<script>
+fetch("https://api.zotero.org/groups/6789162/items/top?format=bib&style=apa&sort=creator&limit=100")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(html => { document.getElementById("bib").innerHTML = html; })
+  .catch(() => {
+    document.getElementById("bib").textContent =
+      "The bibliography could not be loaded. Please use the link below.";
+  });
+</script>
+</body>
+</html>
