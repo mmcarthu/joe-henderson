@@ -112,6 +112,38 @@ html { scroll-behavior: smooth; }
 .notice { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 8px; padding: 1rem 1.25rem; font-family: system-ui, sans-serif; font-size: .88rem; line-height: 1.5; margin: 0 0 1.5rem; }
 .notice p { margin: .4rem 0; }
 .years { font-family: system-ui, sans-serif; font-size: .95rem; }
+.disc-search {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.5rem;
+  font-family: system-ui, sans-serif;
+}
+.disc-search label {
+  display: block;
+  margin-bottom: .35rem;
+  font-weight: 700;
+}
+.disc-search input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .65rem .75rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.disc-search input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.disc-search p {
+  min-height: 1.25em;
+  margin: .35rem 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
 .disc h2 { border-bottom: 2px solid var(--accent); padding-bottom: .25rem; scroll-margin-top: 1rem; }
 .disc h3 { margin: 1.75rem 0 .25rem; font-size: 1.15rem; }
 .disc .pers { margin: .2rem 0; font-size: .95rem; }

@@ -93,6 +93,12 @@
 
   <p class="years">Jump to: <a href="#y1958">1958</a> · <a href="#y1963">1963</a> · <a href="#y1964">1964</a> · <a href="#y1965">1965</a> · <a href="#y1966">1966</a> · <a href="#y1967">1967</a> · <a href="#y1968">1968</a> · <a href="#y1969">1969</a> · <a href="#y1970">1970</a> · <a href="#y1971">1971</a> · <a href="#y1972">1972</a> · <a href="#y1973">1973</a> · <a href="#y1974">1974</a> · <a href="#y1975">1975</a> · <a href="#y1976">1976</a> · <a href="#y1977">1977</a> · <a href="#y1978">1978</a> · <a href="#y1979">1979</a> · <a href="#y1980">1980</a> · <a href="#y1981">1981</a> · <a href="#y1982">1982</a> · <a href="#y1985">1985</a> · <a href="#y1986">1986</a> · <a href="#y1987">1987</a> · <a href="#y1988">1988</a> · <a href="#y1989">1989</a> · <a href="#y1990">1990</a> · <a href="#y1991">1991</a> · <a href="#y1992">1992</a> · <a href="#y1993">1993</a> · <a href="#y1994">1994</a> · <a href="#y1995">1995</a> · <a href="#y1996">1996</a> · <a href="#y1997">1997</a></p>
 
+  <div class="disc-search" role="search">
+    <label for="disc-search-input">Search the discography</label>
+    <input id="disc-search-input" type="search" placeholder="Album, track, musician, catalog number..." autocomplete="off">
+    <p id="disc-search-status" aria-live="polite"></p>
+  </div>
+
   <div class="disc">
 <h2 id="y1958">1958 (age 21)</h2>
 <h3>Joe Brazil And His Friends</h3>
@@ -3049,5 +3055,84 @@
     <img class="footer-dog flip" src="/favicon.png" alt="" width="72" height="72" aria-hidden="true">
   </div>
 </footer>
+
+<script>
+const discContainer = document.querySelector(".disc");
+const discSearchInput = document.getElementById("disc-search-input");
+const discSearchStatus = document.getElementById("disc-search-status");
+
+function getDiscographyGroups() {
+  const groups = [];
+  let yearHeading = null;
+  let sessionHeading = null;
+  let sessionNodes = [];
+
+  function saveSession() {
+    if (sessionHeading) {
+      groups.push({
+        yearHeading,
+        heading: sessionHeading,
+        nodes: [sessionHeading, ...sessionNodes]
+      });
+    }
+  }
+
+  for (const node of discContainer.children) {
+    if (node.tagName === "H2") {
+      saveSession();
+      sessionHeading = null;
+      sessionNodes = [];
+      yearHeading = node;
+    } else if (node.tagName === "H3") {
+      saveSession();
+      sessionHeading = node;
+      sessionNodes = [];
+    } else if (sessionHeading) {
+      sessionNodes.push(node);
+    }
+  }
+  saveSession();
+  return groups;
+}
+
+function filterDiscography() {
+  const terms = discSearchInput.value
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+  const groups = getDiscographyGroups();
+  const yearMatches = new Map();
+  let matchCount = 0;
+
+  for (const group of groups) {
+    const yearText = group.yearHeading ? group.yearHeading.textContent : "";
+    const searchText = (yearText + " " + group.nodes.map(node => node.textContent).join(" "))
+      .toLowerCase();
+    const matches = terms.length === 0 || terms.every(term => searchText.includes(term));
+
+    for (const node of group.nodes) node.hidden = !matches;
+
+    if (matches) {
+      matchCount++;
+      if (group.yearHeading) yearMatches.set(group.yearHeading, true);
+    }
+  }
+
+  for (const heading of discContainer.querySelectorAll("h2")) {
+    heading.hidden = terms.length > 0 && !yearMatches.has(heading);
+  }
+
+  if (terms.length === 0) {
+    discSearchStatus.textContent = "";
+  } else if (matchCount === 0) {
+    discSearchStatus.textContent = "No discography entries found.";
+  } else {
+    discSearchStatus.textContent = matchCount + (matchCount === 1 ? " entry found." : " entries found.");
+  }
+}
+
+discSearchInput.addEventListener("input", filterDiscography);
+</script>
 </body>
 </html>
