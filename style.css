@@ -51,9 +51,11 @@ a:hover { color: var(--accent-dark); }
 .banner.short h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
 .credit { font-family: system-ui, sans-serif; font-size: .68rem; color: var(--muted); margin: .4rem 0 0; text-align: right; }
 
-main { padding: 2rem 0 0; }
+main { padding: 2rem 0 0; flex: 1; }
 .intro { font-size: 1.15rem; }
 h2 { margin: 2.5rem 0 1rem; font-size: 1.6rem; }
+
+main.wrap { width: 100%; }
 
 /* Cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.1rem; }
