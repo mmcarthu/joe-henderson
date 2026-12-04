@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources and Bibliography | Joe Henderson: Unofficial Tribute</title>
+<meta name="description" content="Annotated bibliography and resources on jazz tenor saxophonist Joe Henderson, maintained as a public Zotero group library.">
+<meta name="author" content="Michael McArthur">
+<link rel="canonical" href="https://joehenderson.michaelmcarthur.ca/resources.html">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joe Henderson: Resources and Bibliography">
+<meta property="og:url" content="https://joehenderson.michaelmcarthur.ca/resources.html">
+
+<meta name="DC.title" content="Joe Henderson: Resources and Bibliography">
+<meta name="DC.creator" content="McArthur, Michael">
+<meta name="DC.subject" content="Joe Henderson; bibliography; jazz; tenor saxophone">
+<meta name="DC.language" content="en">
+<meta name="DC.identifier" content="https://joehenderson.michaelmcarthur.ca/resources.html">
+<meta name="DC.date" content="2026-12-04">
+</head>
+<body>
+  <p><a href="/">← Home</a></p>
+  <h1>Resources and Bibliography</h1>
+
+  <div id="bib">Loading bibliography…</div>
+  <p><a href="https://www.zotero.org/groups/6789162/">View the full library on Zotero</a></p>
+
+<script>
+const BASE = "https://api.zotero.org/groups/6789162";
+const ORDER = ["Biography", "Discography", "Interviews", "Reviews", "Analysis"];
+
+async function loadBibliography() {
+  const target = document.getElementById("bib");
+  try {
+    const colRes = await fetch(BASE + "/collections/top");
+    if (!colRes.ok) throw new Error("Collections: HTTP " + colRes.status);
+    const collections = await colRes.json();
+
+    const rank = name => {
+      const i = ORDER.findIndex(o => o.toLowerCase() === name.trim().toLowerCase());
+      return i === -1 ? ORDER.length : i;
+    };
+    collections.sort((a, b) => rank(a.data.name) - rank(b.data.name) || a.data.name.localeCompare(b.data.name));
+
+    let nav = "";
+    let sections = "";
+    for (const c of collections) {
+      const r = await fetch(BASE + "/collections/" + c.key + "/items/top?format=bib&style=apa");
+      if (!r.ok) continue;
+      const bib = await r.text();
+      if (!bib.includes("csl-entry")) continue;
+      const id = c.data.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      nav += '<a href="#' + id + '">' + c.data.name + "</a> &middot; ";
+      sections += '<section id="' + id + '"><h2>' + c.data.name + "</h2>" + bib + "</section>";
+    }
+    target.innerHTML = sections
+      ? '<p class="jump">' + nav.replace(/ &middot; $/, "") + "</p>" + sections
+      : "<p>No sources have been added to collections yet.</p>";
+  } catch (err) {
+    target.innerHTML = "<p>The bibliography could not be loaded (" + err.message + ").</p>";
+  }
+}
+loadBibliography();
+</script>
+</body>
+</html>
