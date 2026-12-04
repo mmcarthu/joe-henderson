@@ -27,7 +27,7 @@
   <p><a href="https://www.zotero.org/groups/6789162/">View the full library on Zotero</a></p>
 
 <script>
-fetch("https://api.zotero.org/groups/6789162/items/top?format=bib&style=apa&sort=creator&limit=100")
+fetch("https://api.zotero.org/groups/6789162/items/top?format=bib&style=apa")
   .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
   .then(html => { document.getElementById("bib").innerHTML = html; })
   .catch(() => {
