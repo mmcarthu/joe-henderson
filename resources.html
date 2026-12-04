@@ -10,9 +10,11 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/style.css">
 
+
 <meta property="og:type" content="website">
 <meta property="og:title" content="Joe Henderson: Resources and Bibliography">
 <meta property="og:url" content="https://joehenderson.michaelmcarthur.ca/resources.html">
+
 
 <meta name="DC.title" content="Joe Henderson: Resources and Bibliography">
 <meta name="DC.creator" content="McArthur, Michael">
@@ -20,6 +22,7 @@
 <meta name="DC.language" content="en">
 <meta name="DC.identifier" content="https://joehenderson.michaelmcarthur.ca/resources.html">
 <meta name="DC.date" content="2026-12-04">
+
 
 <style>
 /* Side navigation */
@@ -35,6 +38,7 @@ main.wrap.wide { max-width: 72rem; }
   .jump { display: none; }
 }
 
+
 /* Bibliography boxes */
 #bib section { background: var(--card, #fff); border: 1px solid var(--line, #ddd); border-top: 4px solid var(--accent, #8a1c1c); border-radius: 8px; padding: .25rem 1.5rem 1rem; margin: 0 0 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); scroll-margin-top: 1rem; }
 #bib section h2 { margin: 1rem 0 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line, #ddd); font-size: 1.35rem; letter-spacing: .01em; }
@@ -45,12 +49,15 @@ main.wrap.wide { max-width: 72rem; }
 </head>
 <body>
 
+
 <nav class="topnav" aria-label="Main">
   <div class="wrap">
     <a href="/">Home</a>
     <a href="resources.html" aria-current="page">Resources &amp; bibliography</a>
+    <a href="discography.html">Discography</a>
   </div>
 </nav>
+
 
 <header class="banner short">
   <img src="/images/joe-henderson-1987.jpg" alt="Joe Henderson performing on tenor saxophone at the Pompei Jazz Festival, 1987">
@@ -62,13 +69,16 @@ main.wrap.wide { max-width: 72rem; }
 </header>
 <div class="wrap"><p class="credit">Joe Henderson in concert at the Pompei Jazz Festival, 1987. Public domain dedication, via Wikimedia Commons.</p></div>
 
+
 <main class="wrap wide">
+  <p>For a session-by-session discography, see the <a href="discography.html">Joe Henderson Discography</a>.</p>
   <div class="layout">
     <nav class="sidenav" id="side" aria-label="Sections"></nav>
     <div id="bib">Loading bibliography…</div>
   </div>
   <p><a href="https://www.zotero.org/groups/6789162/">View the full library on Zotero</a></p>
 </main>
+
 
 <footer>
   <div class="wrap footer-inner">
@@ -83,9 +93,11 @@ main.wrap.wide { max-width: 72rem; }
   </div>
 </footer>
 
+
 <script>
 const BASE = "https://api.zotero.org/groups/6789162";
-const ORDER = ["Biography", "Discography", "Interviews", "Reviews", "Analysis"];
+const ORDER = ["Biography", "Interviews", "Reviews", "Analysis"];
+
 
 async function loadBibliography() {
   const target = document.getElementById("bib");
@@ -94,16 +106,19 @@ async function loadBibliography() {
     if (!colRes.ok) throw new Error("Collections: HTTP " + colRes.status);
     const collections = await colRes.json();
 
+
     const rank = name => {
       const i = ORDER.findIndex(o => o.toLowerCase() === name.trim().toLowerCase());
       return i === -1 ? ORDER.length : i;
     };
     collections.sort((a, b) => rank(a.data.name) - rank(b.data.name) || a.data.name.localeCompare(b.data.name));
 
+
     let nav = "";
     let side = "";
     let sections = "";
     for (const c of collections) {
+      if (c.data.name.trim().toLowerCase() === "discography") continue;
       const r = await fetch(BASE + "/collections/" + c.key + "/items/top?format=bib&style=apa");
       if (!r.ok) continue;
       const bib = await r.text();
