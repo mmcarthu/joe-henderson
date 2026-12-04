@@ -31,7 +31,7 @@ const BASE = "https://api.zotero.org/groups/6789162";
 const ORDER = ["Biography", "Discography", "Interviews", "Reviews", "Analysis"];
 
 async function loadBibliography() {
-  const target = document.getElementById("bibliography");
+  const target = document.getElementById("bib");
   try {
     const colRes = await fetch(BASE + "/collections/top");
     if (!colRes.ok) throw new Error("Collections: HTTP " + colRes.status);
