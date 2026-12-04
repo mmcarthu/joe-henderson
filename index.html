@@ -9,19 +9,15 @@
 <meta name="google-site-verification" content="cw_n1V3Dby6A30oxdhYIsyx0CoPwJiLCkXHgvAAhRTg" />
 <link rel="canonical" href="https://joehenderson.michaelmcarthur.ca/">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
 
-<!-- Open Graph / social previews -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Joe Henderson (1937–2001) — Tenor Saxophonist">
 <meta property="og:description" content="Unofficial tribute: sourced bibliography, with biography, discography and listening guide in preparation.">
 <meta property="og:url" content="https://joehenderson.michaelmcarthur.ca/">
 <meta property="og:image" content="https://joehenderson.michaelmcarthur.ca/images/joe-henderson-1987.jpg">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
-<!-- Dublin Core -->
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<link rel="schema.DCTERMS" href="http://purl.org/dc/terms/">
 <meta name="DC.title" content="Joe Henderson: An Unofficial Tribute">
 <meta name="DC.creator" content="McArthur, Michael">
 <meta name="DC.subject" content="Joe Henderson; jazz; tenor saxophone; hard bop; Blue Note; Milestone; Verve">
@@ -32,7 +28,6 @@
 <meta name="DC.identifier" content="https://joehenderson.michaelmcarthur.ca/">
 <meta name="DC.date" content="2026-12-04">
 
-<!-- Schema.org JSON-LD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,73 +44,151 @@
       "@type": "Person",
       "@id": "https://joehenderson.michaelmcarthur.ca/#joe-henderson",
       "name": "Joe Henderson",
-      "givenName": "Joe",
-      "familyName": "Henderson",
       "jobTitle": "Jazz tenor saxophonist",
       "birthDate": "1937-04-24",
       "birthPlace": "Lima, Ohio, USA",
       "deathDate": "2001-06-30",
       "deathPlace": "San Francisco, California, USA",
-      "sameAs": [
-        "https://en.wikipedia.org/wiki/Joe_Henderson",
-        "https://www.allmusic.com/artist/joe-henderson-mn0000139804",
-        "https://www.arts.gov/honors/jazz/joe-henderson"
-      ]
+      "sameAs": ["https://en.wikipedia.org/wiki/Joe_Henderson"]
     }
   ]
 }
 </script>
+
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --muted: #666;
+    --line: #ddd6cc;
+    --accent: #8a2b1d;
+    --accent-dark: #6b1f14;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181716;
+      --card: #232120;
+      --text: #ece8e2;
+      --muted: #a8a29a;
+      --line: #3a3733;
+      --accent: #e08a6f;
+      --accent-dark: #f0a58d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+  }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-dark); }
+  .wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Navigation */
+  .topnav { background: #111; }
+  .topnav .wrap { display: flex; gap: 1.5rem; padding-top: .75rem; padding-bottom: .75rem; font-family: system-ui, sans-serif; font-size: .95rem; }
+  .topnav a { color: #eee; text-decoration: none; }
+  .topnav a:hover, .topnav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+
+  /* Banner */
+  .banner { position: relative; height: 22rem; overflow: hidden; background: #111; }
+  .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.1) 100%); }
+  .banner .text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding-bottom: 1.75rem; color: #fff; }
+  .banner h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.1; }
+  .banner p { margin: .25rem 0 0; font-family: system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; opacity: .9; }
+  .credit { font-family: system-ui, sans-serif; font-size: .75rem; color: var(--muted); margin: .5rem 0 0; text-align: right; }
+
+  main { padding: 2rem 0 1rem; }
+  .intro { font-size: 1.15rem; }
+
+  h2 { margin: 2.5rem 0 1rem; font-size: 1.6rem; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; }
+  .card h3 { margin: 0 0 .4rem; font-size: 1.2rem; }
+  .card p { margin: 0; font-size: .98rem; color: var(--muted); }
+  .card.live { border-left: 5px solid var(--accent); }
+  .card.soon { opacity: .75; }
+  .tag { display: inline-block; margin-top: .6rem; font-family: system-ui, sans-serif; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .6rem; }
+
+  /* Inset photo */
+  figure.inset { margin: 2.5rem 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; text-align: center; }
+  figure.inset img { max-width: 100%; height: auto; border-radius: 4px; }
+  figure.inset figcaption { margin-top: .6rem; font-family: system-ui, sans-serif; font-size: .82rem; color: var(--muted); }
+
+  footer { margin-top: 3rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted); }
+  footer p { margin: .25rem 0; }
+
+  @media (max-width: 600px) { .banner { height: 16rem; } }
+</style>
 </head>
 <body>
-  <header>
-    <h1>Joe Henderson</h1>
-    <p>Tenor saxophonist · 1937–2001</p>
-    <nav aria-label="Main">
-      <a href="/" aria-current="page">Home</a>
-      <a href="resources.html">Resources &amp; bibliography</a>
-    </nav>
-  </header>
 
-  <main>
-    <figure>
-      <img src="/images/joe-henderson-1987.jpg" alt="Joe Henderson performing on tenor saxophone at the Pompei Jazz Festival, 1987" width="800">
-      <figcaption>Joe Henderson in concert, Pompei Jazz Festival, 1987. Photo: Wikimedia Commons, public domain dedication.</figcaption>
-    </figure>
+<nav class="topnav" aria-label="Main">
+  <div class="wrap">
+    <a href="/" aria-current="page">Home</a>
+    <a href="resources.html">Resources &amp; bibliography</a>
+  </div>
+</nav>
 
-    <p>Joe Henderson was an American jazz tenor saxophonist, born in Lima, Ohio, on 24 April 1937 and died in San Francisco on 30 June 2001. This unofficial tribute is a work in progress. It brings together a sourced bibliography on his life and music, and will grow to include a biography, a discography and a listening guide.</p>
-
-    <h2>Explore</h2>
-    <div class="grid">
-      <article>
-        <h3><a href="resources.html">Resources &amp; bibliography</a></h3>
-        <p>Books, articles, interviews, reviews and other sources, organized by collection.</p>
-      </article>
-      <article>
-        <h3>Biography</h3>
-        <p>A dated timeline with a source for each claim. <em>In preparation.</em></p>
-      </article>
-      <article>
-        <h3>Discography</h3>
-        <p>Recordings as leader and sideman. <em>In preparation.</em></p>
-      </article>
-      <article>
-        <h3>Listening guide</h3>
-        <p>A guided path through the recordings. <em>In preparation.</em></p>
-      </article>
+<header class="banner">
+  <img src="/images/joe-henderson-1987.jpg" alt="Joe Henderson performing on tenor saxophone at the Pompei Jazz Festival, 1987">
+  <div class="text">
+    <div class="wrap">
+      <h1>Joe Henderson</h1>
+      <p>Tenor saxophonist · 1937–2001</p>
     </div>
+  </div>
+</header>
+<div class="wrap"><p class="credit">Photo: Wikimedia Commons, public domain dedication.</p></div>
 
-    <figure>
-      <img src="/images/joe-henderson-victoria.jpg" alt="Joe Henderson on tenor saxophone with Neil Swainson on bass and Jon Ballantyne on piano at Harpo's, Victoria" width="415">
-      <figcaption>Joe Henderson with Neil Swainson (bass) and Jon Ballantyne (piano) at Harpo's, Victoria. Photo: Guy MacPherson, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons.</figcaption>
-    </figure>
+<main class="wrap">
+  <p class="intro">Joe Henderson was an American jazz tenor saxophonist, born in Lima, Ohio, on 24 April 1937 and died in San Francisco on 30 June 2001. This unofficial tribute is a work in progress. It brings together a sourced bibliography on his life and music, and will grow to include a biography, a discography and a listening guide.</p>
 
-    <h2>About this site</h2>
-    <p>This site is maintained by Michael McArthur. The bibliography is managed in a public <a href="https://www.zotero.org/groups/6789162/joe_henderson_bibliography">Zotero group</a> and displayed on the Resources page.</p>
-  </main>
+  <h2>Explore</h2>
+  <div class="cards">
+    <div class="card live">
+      <h3><a href="resources.html">Resources &amp; bibliography</a></h3>
+      <p>Books, articles, interviews, reviews and other sources, organized by collection.</p>
+    </div>
+    <div class="card soon">
+      <h3>Biography</h3>
+      <p>A dated timeline with a source for each claim.</p>
+      <span class="tag">In preparation</span>
+    </div>
+    <div class="card soon">
+      <h3>Discography</h3>
+      <p>Recordings as leader and sideman.</p>
+      <span class="tag">In preparation</span>
+    </div>
+    <div class="card soon">
+      <h3>Listening guide</h3>
+      <p>A guided path through the recordings.</p>
+      <span class="tag">In preparation</span>
+    </div>
+  </div>
 
-  <footer>
+  <figure class="inset">
+    <img src="/images/joe-henderson-victoria.jpg" alt="Joe Henderson on tenor saxophone with Neil Swainson on bass and Jon Ballantyne on piano at Harpo's, Victoria" width="415">
+    <figcaption>Joe Henderson with Neil Swainson (bass) and Jon Ballantyne (piano) at Harpo's, Victoria. Photo: Guy MacPherson, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons.</figcaption>
+  </figure>
+
+  <h2>About this site</h2>
+  <p>This site is maintained by Michael McArthur. The bibliography is managed in a public <a href="https://www.zotero.org/groups/6789162/joe_henderson_bibliography">Zotero group</a> and displayed on the Resources page.</p>
+</main>
+
+<footer>
+  <div class="wrap">
     <p>An unofficial tribute. Not affiliated with the Henderson estate or any record label.</p>
     <p>Site icon: AI-generated illustration of Henderson (“Mode for Joe”), the site owner’s dog.</p>
-  </footer>
+  </div>
+</footer>
+
 </body>
 </html>
