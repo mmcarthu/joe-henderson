@@ -86,6 +86,29 @@ main.wrap { width: 100%; }
 
 
 /* Discography page */
+.back-to-top {
+  position: fixed;
+  left: 1rem;
+  bottom: 1.25rem;
+  z-index: 10;
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent-dark);
+  border-radius: 999px;
+  padding: .55rem .85rem;
+  font-family: system-ui, sans-serif;
+  font-size: .82rem;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+.back-to-top:hover {
+  background: var(--accent-dark);
+  color: #fff;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 .notice { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 8px; padding: 1rem 1.25rem; font-family: system-ui, sans-serif; font-size: .88rem; line-height: 1.5; margin: 0 0 1.5rem; }
 .notice p { margin: .4rem 0; }
 .years { font-family: system-ui, sans-serif; font-size: .95rem; }
