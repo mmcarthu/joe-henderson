@@ -25,6 +25,9 @@ body {
   color: var(--text);
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 a { color: var(--accent); }
 a:hover { color: var(--accent-dark); }
