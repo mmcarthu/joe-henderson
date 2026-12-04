@@ -34,6 +34,7 @@ a:hover { color: var(--accent-dark); }
 .wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
 
 
+
 /* Navigation */
 .topnav { background: #111; }
 .topnav .wrap { display: flex; gap: 1.5rem; padding-top: .75rem; padding-bottom: .75rem; font-family: system-ui, sans-serif; font-size: .95rem; }
@@ -41,18 +42,16 @@ a:hover { color: var(--accent-dark); }
 .topnav a:hover, .topnav a[aria-current="page"] { color: #fff; text-decoration: underline; }
 
 
-/* Banner */
+
+/* Banner (one style for every page) */
 .banner { position: relative; height: 22rem; overflow: hidden; background: #111; }
 .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.1) 100%); }
 .banner .text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding-bottom: 1.75rem; color: #fff; }
 .banner h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.1; }
 .banner p { margin: .25rem 0 0; font-family: system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; opacity: .9; }
-.banner.short { height: 20rem; }
-.banner.short .text { padding-bottom: 1.25rem; }
-.banner.short img { object-position: center 45%; }
-.banner.short h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
 .credit { font-family: system-ui, sans-serif; font-size: .68rem; color: var(--muted); margin: .4rem 0 0; text-align: right; }
+
 
 
 main { padding: 2rem 0 0; flex: 1; }
@@ -60,7 +59,9 @@ main { padding: 2rem 0 0; flex: 1; }
 h2 { margin: 2.5rem 0 1rem; font-size: 1.6rem; }
 
 
+
 main.wrap { width: 100%; }
+
 
 
 /* Cards */
@@ -73,6 +74,7 @@ main.wrap { width: 100%; }
 .tag { display: inline-block; margin-top: .6rem; font-family: system-ui, sans-serif; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .6rem; }
 
 
+
 /* Bibliography (Zotero output) */
 .jump { font-family: system-ui, sans-serif; font-size: .95rem; }
 #bib section { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; padding: .25rem 1.5rem 1rem; margin: 0 0 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); scroll-margin-top: 1rem; }
@@ -80,6 +82,25 @@ main.wrap { width: 100%; }
 #bib .csl-bib-body { margin: 0; }
 #bib .csl-entry { margin: 0; padding: .7rem 0 .7rem 2rem; text-indent: -2rem; border-bottom: 1px solid var(--line); font-size: .98rem; line-height: 1.5; }
 #bib .csl-entry:last-child { border-bottom: 0; }
+
+
+
+/* Discography page */
+.notice { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 8px; padding: 1rem 1.25rem; font-family: system-ui, sans-serif; font-size: .88rem; line-height: 1.5; margin: 0 0 1.5rem; }
+.notice p { margin: .4rem 0; }
+.years { font-family: system-ui, sans-serif; font-size: .95rem; }
+.disc h2 { border-bottom: 2px solid var(--accent); padding-bottom: .25rem; scroll-margin-top: 1rem; }
+.disc h3 { margin: 1.75rem 0 .25rem; font-size: 1.15rem; }
+.disc .pers { margin: .2rem 0; font-size: .95rem; }
+.disc .loc { margin: .2rem 0 .5rem; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted); }
+table.trk { border-collapse: collapse; width: 100%; font-size: .93rem; margin: .25rem 0 .5rem; }
+table.trk td { padding: .2rem .6rem .2rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.trk td.n { width: 5.5rem; color: var(--muted); font-family: system-ui, sans-serif; font-size: .8rem; }
+table.trk td.r { width: 38%; color: var(--muted); font-size: .85rem; }
+ul.rel { list-style: none; margin: .25rem 0 .5rem; padding: 0; font-family: system-ui, sans-serif; font-size: .8rem; color: var(--muted); }
+ul.rel li { margin: .1rem 0; }
+ul.rel span + span::before { content: " \2013  "; }
+
 
 
 /* Footer */
@@ -94,12 +115,13 @@ footer strong { color: #fff; }
 .footer-dog.flip { transform: scaleX(-1); }
 
 
+
 @media (max-width: 600px) {
   .banner { height: 16rem; }
-  .banner.short { height: 9rem; }
   .footer-dog.flip { display: none; }
   .footer-dog { width: 56px; height: 56px; }
 }
+
 
 
 /* Side navigation */
