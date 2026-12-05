@@ -36,5 +36,4 @@ Live site: https://joehenderson.michaelmcarthur.ca/
 
 ## Credits
 
-- Favicon: illustration generated with AI (Perplexity) from a photo of Henderson ("Mode for Joe"), the site owner's dog.
 - Hosting: GitHub Pages.
