@@ -262,6 +262,21 @@ if ($sections.Count -gt 0) {
 $replacement = $startMarker + [Environment]::NewLine + '    ' + ($generated -replace "`r?`n", "`r`n    ") + [Environment]::NewLine + '    ' + $endMarker
 $updatedHtml = $resourceHtml.Substring(0, $startIndex) + $replacement + $resourceHtml.Substring($endIndex + $endMarker.Length)
 $encoding = New-Object System.Text.UTF8Encoding -ArgumentList $false
-[System.IO.File]::WriteAllText($resourcePath, $updatedHtml, $encoding)
+$temporaryId = [guid]::NewGuid().ToString('N')
+$tempPath = Join-Path $PSScriptRoot ('.resources.html.' + $temporaryId + '.tmp')
+$backupPath = Join-Path $PSScriptRoot ('.resources.html.' + $temporaryId + '.bak')
+$replaced = $false
+try {
+  [System.IO.File]::WriteAllText($tempPath, $updatedHtml, $encoding)
+  [System.IO.File]::Replace($tempPath, $resourcePath, $backupPath)
+  $replaced = $true
+} finally {
+  if (Test-Path -LiteralPath $tempPath) {
+    Remove-Item -LiteralPath $tempPath
+  }
+  if ($replaced -and (Test-Path -LiteralPath $backupPath)) {
+    Remove-Item -LiteralPath $backupPath
+  }
+}
 
 Write-Output "Updated resources.html with $($sections.Count) bibliography collection(s)."
