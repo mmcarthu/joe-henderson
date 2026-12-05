@@ -5,13 +5,18 @@
                    "title":  "Joe Henderson Discography",
                    "publisher":  "Jazz Discography Project",
                    "url":  "https://www.jazzdisco.org/joe-henderson/discography/",
+                   "principalAuthors":  [
+                                            "Nobuaki Togashi",
+                                            "Kohji Matsubayashi",
+                                            "Masayuki Hatta"
+                                        ],
                    "coverageStart":  1958,
                    "coverageEnd":  1997,
                    "originalCopyright":  [
                                              "Copyright (c) 2001-2003 Group TGS.",
                                              "Copyright (c) 2003-2026 Jazz Discography Project."
                                          ],
-                   "adaptationCopyright":  "Copyright (c) 2026 Michael McArthur for formatting and additions to this adapted version.",
+                   "adaptationCopyright":  "Copyright (c) 2026 Michael McArthur for JSON structuring, formatting, and additions to this adapted version.",
                    "adaptedBy":  "Michael McArthur",
                    "adaptationYear":  2026,
                    "license":  {

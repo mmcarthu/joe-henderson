@@ -46,6 +46,22 @@ function New-YearNavigation {
     return $lines.ToArray() -join "`n"
 }
 
+function Get-PrincipalAuthorNames {
+    param([object]$Source)
+
+    $authors = @($Source.principalAuthors)
+    if ($authors.Count -eq 0) {
+        throw 'source.principalAuthors must include at least one author.'
+    }
+    return (($authors | ForEach-Object { ConvertTo-HtmlText ([string]$_) }) -join ', ')
+}
+
+function New-SourceCredit {
+    param([object]$Source)
+
+    return ('  <p class="disc-source-credit">Original discography compiled and maintained by the {0} team: {1}. Structured as JSON and adapted for this site by {2}.</p>' -f (ConvertTo-HtmlText $Source.publisher), (Get-PrincipalAuthorNames $Source), (ConvertTo-HtmlText $Source.adaptedBy))
+}
+
 function New-SourceNotice {
     param([object]$Source)
 
@@ -70,12 +86,16 @@ function New-SourceNotice {
     $lines.Add('  <div class="notice">')
     $lines.Add('    <details>')
     $lines.Add(('      <summary><strong>Source and license.</strong> Adapted from the {0} under the {1}. <span class="notice-hint">Click to expand</span></summary>' -f (ConvertTo-HtmlText $Source.publisher), (ConvertTo-HtmlText $license.name)))
-    $lines.Add('      <p>This page is an adapted copy of the')
+    $lines.Add(('      <p>This page adapts the first section of the original discography, covering {0} to {1}, from the' -f [int]$Source.coverageStart, [int]$Source.coverageEnd))
     $lines.Add(('      <a href="{0}" target="_blank" rel="noopener noreferrer">{1}</a>' -f (ConvertTo-HtmlText $Source.url), (ConvertTo-HtmlText $Source.title)))
-    $lines.Add(('      from {0}, the {1}. This version reformats the first section of the original discography, covering {2} to {3}, as HTML for this site and includes additions not present in the original.</p>' -f (ConvertTo-HtmlText $sourceHost), (ConvertTo-HtmlText $Source.publisher), [int]$Source.coverageStart, [int]$Source.coverageEnd))
+    $lines.Add(('      at {0}, the {1}.</p>' -f (ConvertTo-HtmlText $sourceHost), (ConvertTo-HtmlText $Source.publisher)))
+    $lines.Add(('      <p>Compiled and maintained by the {0} team: {1}.</p>' -f (ConvertTo-HtmlText $Source.publisher), (Get-PrincipalAuthorNames $Source)))
+    $lines.Add(('      <p>For this site, the entries are structured in JSON and used to generate this static HTML page. The adaptation includes formatting changes and additions not present in the original; individual additions are not marked in the data. <a href="/data/discography.json">View the JSON data</a>.</p>'))
     $lines.Add(('      <p>{0} {1}</p>' -f ((@($Source.originalCopyright) | ForEach-Object { ConvertTo-HtmlText $_ }) -join ' '), (ConvertTo-HtmlText $Source.adaptationCopyright)))
-    $lines.Add(('      <p>Permission is granted to copy, distribute and/or modify this document under the terms of the {0}, {1} published by the Free Software Foundation; with {2}. The full text is available as the <a href="{3}">{0}, Version {4} (plain text)</a>, from the original source at <a href="{5}" target="_blank" rel="noopener noreferrer">gnu.org</a>.</p>' -f (ConvertTo-HtmlText $license.name), (ConvertTo-HtmlText $licenseVersion), (ConvertTo-HtmlText $conditionText), (ConvertTo-HtmlText $license.localTextUrl), (ConvertTo-HtmlText $license.version), (ConvertTo-HtmlText $license.url)))
-    $lines.Add(('      <p><strong>Adapted version:</strong> published by {0}, {1}, under the same license.</p>' -f (ConvertTo-HtmlText $Source.adaptedBy), [int]$Source.adaptationYear))
+    $lines.Add(('      <p>Permission is granted to copy, distribute and/or modify this adapted version under the terms of the {0}, {1} published by the Free Software Foundation; with {2}. A full copy of the license is included with this site as <a href="{3}">{0}, Version {4} (plain text)</a>; it is also available from the original source at <a href="{5}" target="_blank" rel="noopener noreferrer">gnu.org</a>.</p>' -f (ConvertTo-HtmlText $license.name), (ConvertTo-HtmlText $licenseVersion), (ConvertTo-HtmlText $conditionText), (ConvertTo-HtmlText $license.localTextUrl), (ConvertTo-HtmlText $license.version), (ConvertTo-HtmlText $license.url)))
+    $lines.Add('      <h3>History</h3>')
+    $lines.Add(('      <ul><li>Original work: <em>{0}</em>, compiled and maintained by the {1} team. The source copyright notice gives copyright dates but no publication year. <a href="{2}" target="_blank" rel="noopener noreferrer">Source record</a>.</li>' -f (ConvertTo-HtmlText $Source.title), (ConvertTo-HtmlText $Source.publisher), (ConvertTo-HtmlText $Source.url)))
+    $lines.Add(('      <li>{0}: <em>Discography</em>, adapted and structured as JSON by {1}, then generated as static HTML for this site. Published by {1}. <a href="https://joehenderson.michaelmcarthur.ca/discography.html">Adapted version</a>.</li></ul>' -f [int]$Source.adaptationYear, (ConvertTo-HtmlText $Source.adaptedBy)))
     $lines.Add('    </details>')
     $lines.Add('  </div>')
     return $lines.ToArray() -join "`n"
@@ -150,6 +170,8 @@ Assert-Text ([string]$data.source.url) 'source.url'
 Assert-Text ([string]$data.source.license.name) 'source.license.name'
 Assert-Text ([string]$data.source.license.url) 'source.license.url'
 Assert-Text ([string]$data.source.adaptedBy) 'source.adaptedBy'
+$null = Assert-Text ([string]$data.source.adaptationCopyright) 'source.adaptationCopyright'
+$null = Get-PrincipalAuthorNames $data.source
 
 $years = @($data.years)
 if ($years.Count -eq 0) {
@@ -220,6 +242,7 @@ foreach ($year in $years) {
 $template = [System.IO.File]::ReadAllText($templatePath, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n")
 $requiredTokens = @{
     '{{SOURCE_NOTICE}}' = 1
+    '{{SOURCE_CREDIT}}' = 1
     '{{YEAR_NAV}}' = 1
     '{{DISC_DATA}}' = 1
     '{{CITATION_DATE}}' = 1
@@ -240,6 +263,7 @@ $citationDate = $lastUpdated.ToString('yyyy/MM/dd', [System.Globalization.Cultur
 $dateIso = $lastUpdated.ToString('yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture)
 $dateDisplay = $lastUpdated.ToString('d MMMM yyyy', [System.Globalization.CultureInfo]::InvariantCulture)
 $html = $template.Replace('{{SOURCE_NOTICE}}', (New-SourceNotice $data.source))
+$html = $html.Replace('{{SOURCE_CREDIT}}', (New-SourceCredit $data.source))
 $html = $html.Replace('{{YEAR_NAV}}', (New-YearNavigation $years))
 $html = $html.Replace('{{DISC_DATA}}', (New-DiscographyMarkup $years))
 $html = $html.Replace('{{CITATION_DATE}}', $citationDate)
@@ -250,10 +274,15 @@ if ([regex]::IsMatch($html, '\{\{[A-Z_]+\}\}')) {
     throw 'Unresolved template token remains in generated HTML.'
 }
 
-$generatedYears = [regex]::Matches($html, '<h2 id="y\d{4}">').Count
-$generatedSessions = [regex]::Matches($html, '<h3>').Count
-$generatedTracks = [regex]::Matches($html, '<tr>').Count
-$generatedRelated = [regex]::Matches($html, '<li><b>[*=]</b>').Count
+$discMatch = [regex]::Match($html, '<div class="disc">(?<body>[\s\S]*?)</div>')
+if (-not $discMatch.Success) {
+    throw 'Generated discography container is missing.'
+}
+$discHtml = $discMatch.Groups['body'].Value
+$generatedYears = [regex]::Matches($discHtml, '<h2 id="y\d{4}">').Count
+$generatedSessions = [regex]::Matches($discHtml, '<h3>').Count
+$generatedTracks = [regex]::Matches($discHtml, '<tr>').Count
+$generatedRelated = [regex]::Matches($discHtml, '<li><b>[*=]</b>').Count
 if ($generatedYears -ne $years.Count -or $generatedSessions -ne $sessionCount -or $generatedTracks -ne $trackCount -or $generatedRelated -ne $relatedReleaseCount) {
     throw 'Generated HTML counts do not match the validated JSON data.'
 }
