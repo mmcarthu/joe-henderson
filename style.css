@@ -89,8 +89,9 @@ main.wrap { width: 100%; }
 .back-to-top {
   position: fixed;
   left: 1rem;
-  bottom: 1.25rem;
+  top: 50%;
   z-index: 10;
+  transform: translateY(-50%);
   background: var(--accent);
   color: #fff;
   border: 1px solid var(--accent-dark);
@@ -111,7 +112,13 @@ html { scroll-behavior: smooth; }
 }
 .notice { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 8px; padding: 1rem 1.25rem; font-family: system-ui, sans-serif; font-size: .88rem; line-height: 1.5; margin: 0 0 1.5rem; }
 .notice p { margin: .4rem 0; }
-.years { font-family: system-ui, sans-serif; font-size: .95rem; }
+.notice summary { cursor: pointer; }
+.years { margin: 0 0 1.5rem; font-family: system-ui, sans-serif; font-size: .95rem; }
+.years-label { display: block; margin-bottom: .45rem; }
+.year-decades { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; }
+.year-decades details { flex: 1 1 8rem; min-width: 8rem; padding: .4rem .65rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+.year-decades summary { cursor: pointer; }
+.year-links { display: flex; flex-wrap: wrap; gap: .15rem .65rem; padding-top: .35rem; }
 .disc-search {
   background: var(--card);
   border: 1px solid var(--line);
@@ -162,10 +169,10 @@ ul.rel span + span::before { content: " \2013  "; }
 footer { margin-top: 1rem; background: #111; color: #cfcac2; border-top: 1px solid var(--line); padding: .75rem 0; font-family: system-ui, sans-serif; font-size: .7rem; line-height: 1.35; }
 footer a { color: #f0a58d; }
 footer a:hover { color: #fff; }
-footer p { margin: .1rem 0; }
+footer p { margin: .1rem 0; text-align: center; }
 footer strong { color: #fff; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-.footer-text { flex: 1; }
+.footer-text { flex: 1; text-align: center; }
 .footer-dog { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .footer-dog.flip { transform: scaleX(-1); }
 
