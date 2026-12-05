@@ -46,7 +46,7 @@ function Add-SafeBibliographyText {
           -not [string]::IsNullOrEmpty($linkUri.Host)) {
         [void]$Output.Append('<a href="')
         [void]$Output.Append([System.Net.WebUtility]::HtmlEncode($linkUri.AbsoluteUri))
-        [void]$Output.Append('">')
+        [void]$Output.Append('" target="_blank" rel="noopener noreferrer">')
         [void]$Output.Append([System.Net.WebUtility]::HtmlEncode($linkText))
         [void]$Output.Append('</a>')
         $position = $urlMatch.Index + $linkLength
@@ -114,7 +114,7 @@ function Add-SafeBibliographyNode {
         $linkUri.Scheme -in @('http', 'https')) {
       [void]$Output.Append('<a href="')
       [void]$Output.Append([System.Net.WebUtility]::HtmlEncode($linkUri.AbsoluteUri))
-      [void]$Output.Append('">')
+      [void]$Output.Append('" target="_blank" rel="noopener noreferrer">')
     } else {
       [void]$Output.Append('<a>')
     }
