@@ -36,7 +36,7 @@ Live site: https://joehenderson.michaelmcarthur.ca/
 
 ## Updating the discography
 
-The discography's source of truth is [`data/discography.json`](data/discography.json). The published [`discography.html`](discography.html) is generated from that data and [`discography.template.html`](discography.template.html), so make content changes in the JSON file rather than editing the generated page.
+The discography's source of truth is [`data/discography.json`](data/discography.json), and its structure is described by [`data/discography.schema.json`](data/discography.schema.json) using JSON Schema Draft 2020-12. The published [`discography.html`](discography.html) is generated from the JSON data and [`discography.template.html`](discography.template.html), so make content changes in the JSON file rather than editing the generated page.
 
 ### In VS Code
 
@@ -44,7 +44,7 @@ The discography's source of truth is [`data/discography.json`](data/discography.
 2. Edit the existing text, or copy a nearby item with the same structure when adding a session, track, or release. Preserve the field names and JSON punctuation. A session's `blocks` can contain:
    - `paragraph` entries for personnel or location text (`class` is `pers` or `loc`);
    - `tracks` entries with `number`, `title`, and `release`;
-   - `releases` entries with `marker`, `catalogNumber`, `description`, and optional `dateOrStatus`.
+   - `releases` entries with `marker`, `catalogNumber`, `description`, and optional `dateOrStatus` (a string or `null` when the source provides none).
 3. If you change discography content, set `lastUpdated` to the change date in `YYYY-MM-DD` format. This date supplies the page's citation metadata and footer.
 4. Save the JSON file, open **Terminal > New Terminal**, and run this from the repository root:
 

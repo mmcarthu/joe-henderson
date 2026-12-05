@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joehenderson.michaelmcarthur.ca/data/discography.schema.json",
+  "title": "Joe Henderson Session Discography Data",
+  "description": "Schema for the structured Joe Henderson session discography data. The build script separately checks ascending year order and unique session IDs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "lastUpdated",
+    "source",
+    "years"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "lastUpdated": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "years": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/year"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "publisher",
+        "url",
+        "principalAuthors",
+        "coverageStart",
+        "coverageEnd",
+        "originalCopyright",
+        "adaptationCopyright",
+        "adaptedBy",
+        "adaptationYear",
+        "license"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "publisher": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "principalAuthors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "coverageStart": {
+          "type": "integer"
+        },
+        "coverageEnd": {
+          "type": "integer"
+        },
+        "originalCopyright": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "adaptationCopyright": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "adaptedBy": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "adaptationYear": {
+          "type": "integer"
+        },
+        "license": {
+          "$ref": "#/$defs/license"
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "allowLaterVersions",
+        "conditions",
+        "url",
+        "localTextUrl"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "allowLaterVersions": {
+          "type": "boolean"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "localTextUrl": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "year": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "year",
+        "heading",
+        "sessions"
+      ],
+      "properties": {
+        "year": {
+          "type": "integer"
+        },
+        "heading": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "sessions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/session"
+          }
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/paragraphBlock"
+              },
+              {
+                "$ref": "#/$defs/tracksBlock"
+              },
+              {
+                "$ref": "#/$defs/releasesBlock"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "paragraphBlock": {
+      "description": "Personnel or recording-location text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "class",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "paragraph"
+        },
+        "class": {
+          "enum": [
+            "pers",
+            "loc"
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "tracksBlock": {
+      "description": "Tracks associated with a recording session.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "tracks"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "title",
+        "release"
+      ],
+      "properties": {
+        "number": {
+          "type": "string",
+          "description": "May be empty when the source does not provide a track number."
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "release": {
+          "type": "string"
+        }
+      }
+    },
+    "releasesBlock": {
+      "description": "Related release information for a recording session.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "releases"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/relatedRelease"
+          }
+        }
+      }
+    },
+    "relatedRelease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "marker",
+        "catalogNumber",
+        "description"
+      ],
+      "properties": {
+        "marker": {
+          "enum": [
+            "*",
+            "="
+          ]
+        },
+        "catalogNumber": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dateOrStatus": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional release date or status text; null when the source provides none."
+        }
+      }
+    }
+  }
+}
