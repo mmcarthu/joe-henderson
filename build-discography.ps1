@@ -82,21 +82,18 @@ function New-SourceNotice {
     }
 
     $lines = New-Object 'System.Collections.Generic.List[string]'
-    $sourceHost = ([uri]$Source.url).Host -replace '^www\.', ''
     $lines.Add('  <div class="notice">')
     $lines.Add('    <details>')
     $lines.Add(('      <summary><strong>Source and license.</strong> Adapted from the {0} under the {1}. <span class="notice-hint">Click to expand</span></summary>' -f (ConvertTo-HtmlText $Source.publisher), (ConvertTo-HtmlText $license.name)))
-    $lines.Add(('      <p>This page adapts the first section of the original discography, covering {0} to {1}, from the' -f [int]$Source.coverageStart, [int]$Source.coverageEnd))
-    $lines.Add(('      <a href="{0}" target="_blank" rel="noopener noreferrer">{1}</a>' -f (ConvertTo-HtmlText $Source.url), (ConvertTo-HtmlText $Source.title)))
-    $lines.Add(('      at {0}, the {1}.</p>' -f (ConvertTo-HtmlText $sourceHost), (ConvertTo-HtmlText $Source.publisher)))
-    $lines.Add('      <p>The adapted section lists recording sessions and, where provided by the source, recording dates and locations, personnel, tracks, and related releases.</p>')
-    $lines.Add(('      <p>Compiled and maintained by the {0} team: {1}.</p>' -f (ConvertTo-HtmlText $Source.publisher), (Get-PrincipalAuthorNames $Source)))
-    $lines.Add(('      <p>For this site, the entries are structured in JSON and used to generate this static HTML page. The adaptation includes formatting changes and additions not present in the original; individual additions are not marked in the data. <a href="/data/discography.json">View the JSON data</a>.</p>'))
+    $lines.Add(('      <p>This page adapts the {0}-{1} portion of <a href="{2}" target="_blank" rel="noopener noreferrer">{3}</a>, published by the {4}.</p>' -f [int]$Source.coverageStart, [int]$Source.coverageEnd, (ConvertTo-HtmlText $Source.url), (ConvertTo-HtmlText $Source.title), (ConvertTo-HtmlText $Source.publisher)))
+    $lines.Add('      <p>It lists recording sessions and, where the source provides them, recording dates and locations, personnel, tracks, and related releases.</p>')
+    $lines.Add('      <p>This adaptation includes formatting changes and additions not present in the source; individual additions are not marked.</p>')
+    $lines.Add('      <p><strong>Suggested citation for the deposited JSON dataset:</strong> McArthur, M. (2026). Joe Henderson Session Discography (1958-1997) - Structured JSON Dataset (Version 1.0) [Data set]. Borealis. <a href="https://doi.org/10.5683/SP4/KFQXPS">https://doi.org/10.5683/SP4/KFQXPS</a></p>')
     $lines.Add(('      <p>{0} {1}</p>' -f ((@($Source.originalCopyright) | ForEach-Object { ConvertTo-HtmlText $_ }) -join ' '), (ConvertTo-HtmlText $Source.adaptationCopyright)))
-    $lines.Add(('      <p>Permission is granted to copy, distribute and/or modify this adapted version under the terms of the {0}, {1} published by the Free Software Foundation; with {2}. A full copy of the license is included with this site as <a href="{3}">{0}, Version {4} (plain text)</a>; it is also available from the original source at <a href="{5}" target="_blank" rel="noopener noreferrer">gnu.org</a>.</p>' -f (ConvertTo-HtmlText $license.name), (ConvertTo-HtmlText $licenseVersion), (ConvertTo-HtmlText $conditionText), (ConvertTo-HtmlText $license.localTextUrl), (ConvertTo-HtmlText $license.version), (ConvertTo-HtmlText $license.url)))
+    $lines.Add(('      <p>Permission is granted to copy, distribute, and/or modify this adapted version under the terms of the {0}, {1} published by the Free Software Foundation, with {2}. A full copy is included with this site as <a href="{3}">{0}, Version {4} (plain text)</a>; the license text is also available from the Free Software Foundation at <a href="{5}" target="_blank" rel="noopener noreferrer">gnu.org</a>.</p>' -f (ConvertTo-HtmlText $license.name), (ConvertTo-HtmlText $licenseVersion), (ConvertTo-HtmlText $conditionText), (ConvertTo-HtmlText $license.localTextUrl), (ConvertTo-HtmlText $license.version), (ConvertTo-HtmlText $license.url)))
     $lines.Add('      <h3>History</h3>')
-    $lines.Add(('      <ul><li>Original work: <em>{0}</em>, compiled and maintained by the {1} team. The source copyright notice gives copyright dates but no publication year. <a href="{2}" target="_blank" rel="noopener noreferrer">Source record</a>.</li>' -f (ConvertTo-HtmlText $Source.title), (ConvertTo-HtmlText $Source.publisher), (ConvertTo-HtmlText $Source.url)))
-    $lines.Add(('      <li>{0}: <em>Session Discography</em>, adapted and structured as JSON by {1}, then generated as static HTML for this site. Published by {1}. <a href="https://joehenderson.michaelmcarthur.ca/discography.html">Adapted version</a>.</li></ul>' -f [int]$Source.adaptationYear, (ConvertTo-HtmlText $Source.adaptedBy)))
+    $lines.Add(('      <ul><li>Original work: <em>{0}</em>. The source page''s copyright notice lists copyright years but no publication year. <a href="{1}" target="_blank" rel="noopener noreferrer">Source record</a>.</li>' -f (ConvertTo-HtmlText $Source.title), (ConvertTo-HtmlText $Source.url)))
+    $lines.Add(('      <li>{0}: {1} published this adaptation as <em>Session Discography</em>. <a href="https://joehenderson.michaelmcarthur.ca/discography.html">Adapted version</a>.</li></ul>' -f [int]$Source.adaptationYear, (ConvertTo-HtmlText $Source.adaptedBy)))
     $lines.Add('    </details>')
     $lines.Add('  </div>')
     return $lines.ToArray() -join "`n"
