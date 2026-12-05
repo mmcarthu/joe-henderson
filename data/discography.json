@@ -32,6 +32,32 @@
                                    "localTextUrl":  "/gfdl.txt"
                                }
                },
+    "about":  {
+                  "person":  {
+                                 "label":  "Henderson, Joe, 1937-2001",
+                                 "authority":  {
+                                                   "scheme":  "LCNAF",
+                                                   "uri":  "http://id.loc.gov/authorities/names/n82164702"
+                                               }
+                             },
+                  "subjects":  [
+                                   {
+                                       "scheme":  "LCSH",
+                                       "label":  "Jazz musicians",
+                                       "uri":  "http://id.loc.gov/authorities/subjects/sh85069835"
+                                   },
+                                   {
+                                       "scheme":  "LCSH",
+                                       "label":  "Saxophonists",
+                                       "uri":  "http://id.loc.gov/authorities/subjects/sh85117877"
+                                   },
+                                   {
+                                       "scheme":  "LCSH",
+                                       "label":  "Composers",
+                                       "uri":  "http://id.loc.gov/authorities/subjects/sh85029386"
+                                   }
+                               ]
+              },
     "years":  [
                   {
                       "year":  1958,

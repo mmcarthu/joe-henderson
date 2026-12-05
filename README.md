@@ -38,6 +38,8 @@ Live site: https://joehenderson.michaelmcarthur.ca/
 
 The discography's source of truth is [`data/discography.json`](data/discography.json), and its structure is described by [`data/discography.schema.json`](data/discography.schema.json) using JSON Schema Draft 2020-12. The published [`discography.html`](discography.html) is generated from the JSON data and [`discography.template.html`](discography.template.html), so make content changes in the JSON file rather than editing the generated page.
 
+The optional `about` metadata links Joe Henderson to his Library of Congress Name Authority File (LCNAF) record and relevant Library of Congress Subject Headings (LCSH).
+
 ### In VS Code
 
 1. Open `data/discography.json` and find the year and session you want to change. Keep sessions, content blocks, tracks, and related releases in their existing order.
