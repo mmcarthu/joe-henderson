@@ -16,6 +16,7 @@ Live site: https://joehenderson.michaelmcarthur.ca/
 - **Discography:** Session-by-session discography covering 1958–1997, adapted from the Jazz Discography Project under the GNU Free Documentation License.
 - **Henderson (the dog):** A short introduction and photo carousel featuring the site owner's dog.
 - **Corrections or suggestions:** A Google Form embedded on the site.
+- **Copyright and licensing:** CC BY 4.0 terms for original writing and exclusions for separately licensed material.
 - **In preparation:** A biography and listening guide.
 
 ## Updating the bibliography

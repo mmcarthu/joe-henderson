@@ -181,6 +181,7 @@ footer strong { color: #fff; }
 .dog-banner img { object-position: center 50%; }
 .dog-gallery { margin-top: 1.5rem; }
 .dog-gallery h2 { margin-top: 0; }
+.dog-photo-copyright { margin: -.5rem 0 1rem; color: var(--muted); font-family: system-ui, sans-serif; font-size: .88rem; }
 .dog-carousel { overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .dog-slide { margin: 0; }
 .dog-slide[hidden] { display: none; }
@@ -192,6 +193,8 @@ footer strong { color: #fff; }
 .dog-carousel-controls button:hover { background: var(--accent-dark); }
 .dog-carousel-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .google-form-embed { display: block; width: 100%; height: 1100px; margin: 1.5rem 0 2rem; border: 0; }
+.cc-license-badge { margin: .75rem 0 1.5rem; }
+.cc-license-badge img { display: block; width: 88px; height: 31px; }
 
 
 
