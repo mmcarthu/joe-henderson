@@ -34,6 +34,29 @@ Live site: https://joehenderson.michaelmcarthur.ca/
    The script needs an internet connection. The execution-policy bypass applies only to this PowerShell process and does not change your system settings.
 4. Preview `resources.html` locally and check the generated bibliography.
 
+## Updating the discography
+
+The discography's source of truth is [`data/discography.json`](data/discography.json). The published [`discography.html`](discography.html) is generated from that data and [`discography.template.html`](discography.template.html), so make content changes in the JSON file rather than editing the generated page.
+
+### In VS Code
+
+1. Open `data/discography.json` and find the year and session you want to change. Keep sessions, content blocks, tracks, and related releases in their existing order.
+2. Edit the existing text, or copy a nearby item with the same structure when adding a session, track, or release. Preserve the field names and JSON punctuation. A session's `blocks` can contain:
+   - `paragraph` entries for personnel or location text (`class` is `pers` or `loc`);
+   - `tracks` entries with `number`, `title`, and `release`;
+   - `releases` entries with `marker`, `catalogNumber`, `description`, and optional `dateOrStatus`.
+3. If you change discography content, set `lastUpdated` to the change date in `YYYY-MM-DD` format. This date supplies the page's citation metadata and footer.
+4. Save the JSON file, open **Terminal > New Terminal**, and run this from the repository root:
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-discography.ps1
+   ```
+
+   The build uses Windows PowerShell and has no additional dependencies. It checks the JSON structure and confirms the generated record counts before writing `discography.html`.
+5. Preview `discography.html` locally. Check the changed entries, year links, search, source/license notice, and date. Review the Source Control diff to ensure only intended changes appear.
+
+Keep the source attribution, copyright statements, and GNU Free Documentation License information in the JSON `source` object. Do not remove or rewrite them when editing discography entries. The template owns presentation and the search script; edit it only for page layout or behavior, then regenerate the page.
+
 ## Credits
 
 - Hosting: GitHub Pages.
