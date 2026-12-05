@@ -52,7 +52,7 @@ a:hover { color: var(--accent-dark); }
 .banner h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.1; }
 .banner p { margin: .25rem 0 0; font-family: system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; opacity: .9; }
 .banner .banner-credit { position: absolute; z-index: 4; right: 1.25rem; bottom: .65rem; max-width: 45%; margin: 0; padding: .2rem .45rem; border-radius: 4px; background: rgba(0, 0, 0, .65); color: #fff; font-family: system-ui, sans-serif; font-size: .64rem; line-height: 1.35; letter-spacing: normal; opacity: 1; text-align: right; text-transform: none; }
-@media (min-width: 1800px) {
+@media (min-aspect-ratio: 2/1) {
   .banner img { left: 50%; right: auto; width: auto; max-width: 100%; transform: translateX(-50%); object-fit: contain; }
 }
 

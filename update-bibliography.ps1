@@ -181,10 +181,18 @@ $order = @{
   reviews = 2
   analysis = 3
 }
+$displayNames = @{
+  'sheet music/transcription' = 'Sheet Music'
+}
 $rankedCollections = foreach ($collection in $collections) {
   $name = [string]$collection.data.name
   if ($name.Trim().ToLowerInvariant() -eq 'discography') {
     continue
+  }
+
+  $displayName = $displayNames[$name.Trim().ToLowerInvariant()]
+  if ([string]::IsNullOrEmpty($displayName)) {
+    $displayName = $name
   }
 
   $rank = $order[$name.Trim().ToLowerInvariant()]
@@ -193,6 +201,7 @@ $rankedCollections = foreach ($collection in $collections) {
   }
   [pscustomobject]@{
     Name = $name
+    DisplayName = $displayName
     Key = [string]$collection.key
     Rank = $rank
   }
@@ -221,12 +230,12 @@ foreach ($collection in $rankedCollections) {
     continue
   }
 
-  $id = $collection.Name.Trim().ToLowerInvariant() -replace '[^a-z0-9]+', '-'
+  $id = $collection.DisplayName.Trim().ToLowerInvariant() -replace '[^a-z0-9]+', '-'
   if (-not $usedIds.Add($id)) {
     throw "Collection names produce a duplicate section id: '$id'."
   }
 
-  $escapedName = [System.Net.WebUtility]::HtmlEncode($collection.Name)
+  $escapedName = [System.Net.WebUtility]::HtmlEncode($collection.DisplayName)
   $sideLinks += "  <a href=`"#$id`">$escapedName</a>"
   $jumpLinks += "<a href=`"#$id`">$escapedName</a>"
   $sections += "<section id=`"$id`"><h2>$escapedName</h2>$bibliography</section>"
